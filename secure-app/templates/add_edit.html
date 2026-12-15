@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Qeydi redaktə et' if mode == 'edit' else 'Yeni qeyd' }} — Parol Meneceri{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>{{ 'Qeydi redaktə et' if mode == 'edit' else 'Yeni qeyd əlavə et' }}</h1>
+  <p class="subtitle">Hesab məlumatlarını daxil edin və ya daxili parol generatorundan istifadə edin.</p>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    <div class="form-group">
+      <label for="title">Xidmət / Başlıq</label>
+      <input type="text" id="title" name="title" value="{{ form.title if form else '' }}" placeholder="Məs: GitHub, Gmail" required>
+    </div>
+
+    <div class="form-group">
+      <label for="url">Sayt URL-i (istəyə bağlı)</label>
+      <input type="url" id="url" name="url" value="{{ form.url if form else '' }}" placeholder="https://example.com">
+    </div>
+
+    <div class="form-group">
+      <label for="username">İstifadəçi adı / E-poçt</label>
+      <input type="text" id="username" name="username" value="{{ form.username if form else '' }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Parol</label>
+      <div class="input-row">
+        <input type="password" id="password" name="password" value="{{ form.password if form else '' }}" required>
+        <button type="button" id="js-toggle-form-password" class="btn btn-secondary btn-sm js-toggle-secret" data-target="password">Parolu göstər</button>
+        <button type="button" id="js-generate-password" class="btn btn-primary btn-sm">Parol yarat</button>
+      </div>
+
+      <div class="generator-panel">
+        <div class="generator-title">Daxili parol generatoru (server tərəfində <code>secrets</code> modulu ilə)</div>
+        <div class="generator-controls">
+          <label class="generator-length" for="gen-length">
+            Uzunluq:
+            <input type="number" id="gen-length" value="16" min="8" max="64">
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="gen-upper" checked> Böyük hərflər (A-Z)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="gen-digits" checked> Rəqəmlər (0-9)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="gen-symbols" checked> Simvollar (!@#...)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Qeydlər (istəyə bağlı)</label>
+      <textarea id="notes" name="notes" placeholder="Əlavə məlumatlar...">{{ form.notes if form else '' }}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ 'Yenilə' if mode == 'edit' else 'Yadda saxla' }}</button>
+      <a href="{{ url_for('vault') }}" class="btn btn-secondary">Geri qayıt</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Vault — Parol Meneceri{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h1>Şəxsi Vault</h1>
+      <p class="subtitle">Saxlanılmış hesablar və şifrələnmiş parollar</p>
+    </div>
+    <a href="{{ url_for('add_entry') }}" class="btn btn-primary">+ Yeni qeyd əlavə et</a>
+  </div>
+
+  {% if flash_message %}
+    <div class="alert alert-{{ flash_type or 'success' }}">{{ flash_message }}</div>
+  {% endif %}
+
+  <div class="vault-meta">
+    <span>Cəmi qeyd sayı: <strong>{{ entries|length }}</strong></span>
+    <span>5 dəqiqə fəaliyyətsizlikdən sonra avtomatik çıxış edilir</span>
+  </div>
+
+  {% if entries %}
+    <div class="vault-list">
+      {% for entry in entries %}
+        <article class="vault-item">
+          <div class="vault-item-top">
+            <div>
+              <div class="vault-title">{{ entry.title }}</div>
+              {% if entry.url %}
+                <div class="vault-url">{{ entry.url }}</div>
+              {% endif %}
+            </div>
+            <div class="vault-actions">
+              <a href="{{ url_for('edit_entry', entry_id=entry.id) }}" class="btn btn-secondary btn-sm">Redaktə et</a>
+              <form action="{{ url_for('delete_entry', entry_id=entry.id) }}" method="post" class="inline-form js-confirm-delete" data-confirm="«{{ entry.title }}» qeydini silmək istədiyinizə əminsiniz?">
+                <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="vault-fields">
+            <div class="field-box">
+              <div class="field-label">İstifadəçi adı / E-poçt</div>
+              <div class="field-value">{{ entry.username }}</div>
+            </div>
+
+            <div class="field-box">
+              <div class="field-label">Parol</div>
+              <div class="secret-row">
+                <input type="password" id="secret-{{ entry.id }}" class="secret-input" value="{{ entry.password }}" readonly>
+                <button type="button" class="btn btn-secondary btn-sm js-toggle-secret" data-target="secret-{{ entry.id }}">Parolu göstər</button>
+                <button type="button" class="btn btn-secondary btn-sm js-copy-secret" data-target="secret-{{ entry.id }}">Kopyala</button>
+              </div>
+            </div>
+          </div>
+
+          {% if entry.notes %}
+            <div class="field-box">
+              <div class="field-label">Qeydlər</div>
+              <div class="notes-box">{{ entry.notes }}</div>
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Vault-unuzda hələ heç bir qeyd yoxdur.</p>
+      <a href="{{ url_for('add_entry') }}" class="btn btn-primary">İlk qeydi əlavə et</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

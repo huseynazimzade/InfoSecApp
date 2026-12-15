@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Daxil ol — Parol Meneceri{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card">
+    <h1>Daxil ol</h1>
+    <p class="subtitle">Vault-unuzu açmaq üçün istifadəçi adı və master parolu daxil edin.</p>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    {% if warning %}
+      <div class="alert alert-warn">{{ warning }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="username">İstifadəçi adı</label>
+        <input type="text" id="username" name="username" value="{{ username or '' }}" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="master_password">Master parol</label>
+        <div class="input-row">
+          <input type="password" id="master_password" name="master_password" autocomplete="current-password" required>
+          <button type="button" class="btn btn-secondary btn-sm js-toggle-secret" data-target="master_password">Parolu göstər</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Daxil ol</button>
+    </form>
+
+    <div class="auth-footer">
+      Hesabınız yoxdur? <a href="{{ url_for('register') }}">Qeydiyyatdan keçin</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

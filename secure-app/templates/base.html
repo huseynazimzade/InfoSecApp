@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Parol Meneceri{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="{{ url_for('index') }}" class="brand">Parol Meneceri</a>
+      <nav class="nav-actions">
+        {% if current_user %}
+          <span class="user-pill">İstifadəçi: {{ current_user }}</span>
+          <span class="user-pill">Sessiya: <span id="js-session-timer" data-seconds="{{ session_ttl }}">05:00</span></span>
+          <a href="{{ url_for('vault') }}" class="btn btn-secondary btn-sm">Vault</a>
+          <a href="{{ url_for('add_entry') }}" class="btn btn-primary btn-sm">+ Yeni qeyd</a>
+          <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+            <button type="submit" class="btn btn-secondary btn-sm">Çıxış</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">Daxil ol</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Qeydiyyat</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    İnformasiya Təhlükəsizliyi Layihəsi — Parol Meneceri (Yalnız təhsil və test məqsədi üçündür)
+  </footer>
+</body>
+</html>
